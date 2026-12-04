@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="theme-color" content="#efe7d8">
+<meta name="theme-color" content="#5b2f2c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="口袋水彩">
@@ -12,113 +12,145 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
   :root{
-    --ink:#3d3832;
-    --muted:#8c8174;
-    --paper:#fbf7ee;
-    --paper-deep:#efe7d8;
-    --line:rgba(76,64,50,.13);
-    --accent:#b45f4d;
-    --shadow:0 18px 50px rgba(74,58,40,.16);
+    --ink:#3b302b;
+    --muted:#8e7d70;
+    --case:#5b2f2c;
+    --case-dark:#3d1f1e;
+    --tray:#b9adb9;
+    --tray-light:#d8ced8;
+    --paper:#f7e6e4;
+    --tape:rgba(235,216,188,.92);
+    --water:#8cc8e8;
+    --shadow:0 22px 55px rgba(55,35,28,.3);
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:var(--paper-deep);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"HarmonyOS Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+  html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#ded3c5;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"HarmonyOS Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
   button{font:inherit;color:inherit}
-  #app{height:100dvh;min-height:100vh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-  #topbar{height:54px;flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 14px;gap:10px;position:relative;z-index:5}
-  .brand{display:flex;align-items:center;gap:9px;font-weight:700;letter-spacing:.02em;font-size:17px}
-  .brand .dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,#d77b61,#8c6a9e 55%,#5b8e86);box-shadow:0 0 0 4px rgba(180,95,77,.1)}
-  .brand small{font-weight:500;font-size:11px;color:var(--muted);letter-spacing:.08em;margin-left:2px}
-  .top-actions{display:flex;gap:8px}
-  .icon-btn,.save-btn{border:1px solid var(--line);background:rgba(255,252,246,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:999px;height:36px;min-width:36px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:600;box-shadow:0 6px 18px rgba(74,58,40,.06)}
-  .icon-btn:active,.save-btn:active,.mode-btn:active,.swatch:active{transform:scale(.96)}
-  .save-btn{background:var(--ink);color:#fff;border-color:var(--ink)}
-  #main{flex:1;min-height:0;display:flex;flex-direction:column;position:relative;padding:0 10px 10px}
-  #stage{position:relative;flex:1;min-width:0;min-height:0;border-radius:18px;overflow:hidden;background:var(--paper);box-shadow:var(--shadow)}
+  #app{height:100dvh;min-height:100vh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:radial-gradient(circle at 50% 0%,#ece2d5,#d8ccbd 72%)}
+  #topbar{height:42px;flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 12px;gap:10px;position:relative;z-index:10}
+  .brand{display:flex;align-items:center;gap:8px;font-weight:700;letter-spacing:.02em;font-size:15px;color:#4b3a32}
+  .brand .dot{width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,#d77b61,#8c6a9e 55%,#5b8e86);box-shadow:0 0 0 4px rgba(180,95,77,.1)}
+  .brand small{font-weight:500;font-size:10px;color:#8b786a;letter-spacing:.12em;margin-left:1px}
+  .top-actions{display:flex;gap:7px}
+  .icon-btn,.save-btn{border:1px solid rgba(70,50,38,.14);background:rgba(255,250,243,.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:999px;height:32px;min-width:32px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;gap:5px;font-size:12px;font-weight:600;box-shadow:0 4px 12px rgba(74,58,40,.08)}
+  .save-btn{background:#4b3a32;color:#fff;border-color:#4b3a32}
+  .icon-btn:active,.save-btn:active,.pan:active,.mode-btn:active{transform:scale(.96)}
+  #case{flex:1;min-height:0;display:flex;flex-direction:column;margin:0 8px 8px;padding:7px;border-radius:26px;background:linear-gradient(155deg,#713b35 0%,#552b28 48%,#3c1e1d 100%);box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.18);position:relative}
+  #paperShell{flex:1.08;min-height:0;padding:5px 5px 3px}
+  #paperTape{height:100%;position:relative;overflow:hidden;border-radius:12px;border:10px solid var(--tape);background:var(--paper);box-shadow:0 6px 18px rgba(54,30,24,.18),inset 0 0 0 1px rgba(120,80,60,.1)}
+  #paperTape::before,#paperTape::after{content:"";position:absolute;left:0;right:0;height:7px;background:linear-gradient(90deg,rgba(255,255,255,.22),rgba(255,255,255,.05));z-index:3;pointer-events:none}
+  #paperTape::before{top:0}
+  #paperTape::after{bottom:0}
   #paper,#paint{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
   #paper{z-index:0}
   #paint{z-index:1;cursor:crosshair}
-  #hint{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);padding:9px 14px;border-radius:999px;background:rgba(255,252,246,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--muted);font-size:12.5px;letter-spacing:.03em;white-space:nowrap;transition:opacity .45s ease;pointer-events:none}
+  #hint{position:absolute;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);padding:8px 13px;border-radius:999px;background:rgba(255,250,245,.76);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#8b7168;font-size:12px;letter-spacing:.02em;white-space:nowrap;transition:opacity .45s ease;pointer-events:none;box-shadow:0 4px 14px rgba(90,55,45,.08)}
   #hint.hide{opacity:0}
-  #tools{flex:0 0 auto;margin:0 10px 10px;padding:10px;border:1px solid var(--line);border-radius:20px;background:rgba(255,252,246,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 12px 36px rgba(74,58,40,.08);position:relative;z-index:6}
-  .palette{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-bottom:9px}
-  .swatch{position:relative;aspect-ratio:1.35/1;border-radius:10px;border:1px solid rgba(61,56,50,.12);padding:0;overflow:hidden;background:var(--c);box-shadow:inset 0 1px 3px rgba(255,255,255,.5),inset 0 -6px 12px rgba(0,0,0,.08)}
-  .swatch::after{content:"";position:absolute;inset:2px;border-radius:8px;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.42),transparent 48%),linear-gradient(145deg,rgba(255,255,255,.14),rgba(0,0,0,.04));pointer-events:none}
-  .swatch.active{outline:2.5px solid var(--ink);outline-offset:2px;transform:translateY(-1px)}
-  .swatch .tick{position:absolute;right:4px;bottom:3px;font-size:9px;color:rgba(255,255,255,.9);text-shadow:0 1px 2px rgba(0,0,0,.35);opacity:0}
-  .swatch.active .tick{opacity:1}
-  .controls{display:flex;align-items:center;gap:10px}
-  .mode-group{display:flex;gap:4px;padding:3px;border-radius:12px;background:rgba(61,56,50,.06);flex:0 0 auto}
-  .mode-btn{border:0;background:transparent;border-radius:9px;height:34px;padding:0 11px;font-size:12.5px;font-weight:600;color:var(--muted)}
-  .mode-btn.active{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(74,58,40,.12)}
-  .slider-wrap{flex:1;min-width:0;display:flex;align-items:center;gap:7px}
-  .slider-wrap label{font-size:11px;color:var(--muted);flex:0 0 auto}
-  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:26px;background:transparent;margin:0}
-  input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:99px;background:rgba(61,56,50,.16)}
-  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-7px;border-radius:50%;background:var(--ink);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.18)}
-  input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:rgba(61,56,50,.16)}
-  input[type=range]::-moz-range-thumb{width:18px;height:18px;border:2px solid #fff;border-radius:50%;background:var(--ink)}
-  .size-dot{flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center}
-  .size-dot i{display:block;border-radius:50%;background:var(--ink);opacity:.75}
-  .clear-btn{border:0;background:transparent;color:var(--muted);font-size:12px;padding:6px 4px;flex:0 0 auto}
-  .clear-btn:active{color:var(--accent)}
-  #toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,12px);z-index:30;background:rgba(45,40,35,.9);color:#fff;padding:9px 14px;border-radius:999px;font-size:12.5px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:calc(100vw - 40px);text-align:center}
+  #brushCursor{position:absolute;z-index:4;left:0;top:0;border:1.5px solid rgba(70,45,35,.55);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;display:none;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+  #paletteShell{flex:1;min-height:0;padding:2px 5px 5px}
+  #tray{height:100%;display:flex;flex-direction:column;padding:8px;border-radius:15px;background:linear-gradient(160deg,#c9bec9,#a99dab 55%,#8f8492);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 8px rgba(60,35,40,.18)}
+  #paletteTop{flex:1;min-height:0;display:grid;grid-template-columns:1.45fr 1fr;gap:8px}
+  #pans{display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(4,1fr);gap:4px;min-height:0}
+  .pan{position:relative;border:1px solid rgba(45,32,35,.2);border-radius:4px;padding:0;overflow:hidden;background:var(--c);box-shadow:inset 0 1px 2px rgba(255,255,255,.45),inset 0 -3px 6px rgba(0,0,0,.18);transition:transform .08s}
+  .pan::after{content:"";position:absolute;inset:1px;border-radius:3px;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.4),transparent 48%),linear-gradient(145deg,rgba(255,255,255,.1),rgba(0,0,0,.06));pointer-events:none}
+  .pan.active{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 3px rgba(60,35,40,.35),inset 0 1px 2px rgba(255,255,255,.45)}
+  .pan.active::before{content:"";position:absolute;z-index:2;left:50%;top:50%;width:7px;height:7px;margin:-3.5px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+  #mixArea{position:relative;min-height:0;border-radius:8px;background:linear-gradient(145deg,#e9e0e9,#cfc3cf);box-shadow:inset 0 2px 6px rgba(60,35,40,.16);padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+  #mixSwatch{width:52px;height:52px;border-radius:50%;background:var(--mix,#e7d9d7);box-shadow:inset 0 2px 6px rgba(0,0,0,.16),0 1px 3px rgba(255,255,255,.4);border:1px solid rgba(80,55,50,.15);transition:background .2s}
+  #mixLabel{font-size:9px;letter-spacing:.16em;color:#796b78;text-transform:uppercase}
+  .load-bars{width:100%;display:grid;gap:4px;margin-top:2px}
+  .load-row{display:flex;align-items:center;gap:5px;font-size:8.5px;color:#6e606b}
+  .load-row span{width:16px;text-align:right;flex:0 0 auto}
+  .load-track{flex:1;height:4px;border-radius:99px;background:rgba(70,50,60,.16);overflow:hidden}
+  .load-fill{height:100%;width:0;border-radius:99px;transition:width .2s}
+  #waterFillBar{background:linear-gradient(90deg,#7bbfe2,#a9dcf0)}
+  #pigmentFillBar{background:linear-gradient(90deg,#c56a55,#e2a06f)}
+  #paletteBottom{flex:0 0 58px;display:flex;align-items:center;gap:8px;margin-top:7px;padding:0 2px}
+  #waterWell{position:relative;width:54px;height:54px;flex:0 0 54px;border-radius:50%;overflow:hidden;border:2px solid rgba(70,45,40,.28);background:radial-gradient(circle at 38% 30%,#e8f7ff,#b9e2f4 45%,#7fb9d5 100%);box-shadow:inset 0 3px 8px rgba(40,70,90,.22),0 2px 5px rgba(50,35,30,.2);touch-action:none;cursor:pointer}
+  #waterWell::after{content:"";position:absolute;inset:5px;border-radius:50%;border:1px solid rgba(255,255,255,.35);pointer-events:none}
+  #waterFill{position:absolute;left:0;right:0;bottom:0;height:0%;background:linear-gradient(180deg,rgba(112,188,220,.55),rgba(70,150,190,.75));transition:height .12s linear}
+  #waterWell .well-label{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);font-size:9px;color:rgba(35,70,90,.72);font-weight:700;letter-spacing:.12em;z-index:2;text-shadow:0 1px 0 rgba(255,255,255,.4)}
+  #waterWell:active{transform:scale(.97)}
+  #brushRest{flex:1;min-width:0;height:44px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(80,55,60,.12));box-shadow:inset 0 1px 4px rgba(60,35,40,.16);display:flex;align-items:center;gap:7px;padding:0 8px}
+  #brushIcon{width:32px;height:32px;flex:0 0 32px;position:relative}
+  #brushIcon .handle{position:absolute;left:12px;top:2px;width:8px;height:20px;border-radius:4px;background:linear-gradient(90deg,#d8b38c,#9b6b45);transform:rotate(28deg);box-shadow:0 1px 2px rgba(0,0,0,.2)}
+  #brushIcon .ferrule{position:absolute;left:8px;top:18px;width:12px;height:6px;border-radius:2px;background:linear-gradient(180deg,#e9e2d5,#a79c8d);transform:rotate(28deg)}
+  #brushIcon .tip{position:absolute;left:6px;top:23px;width:10px;height:9px;border-radius:50% 50% 45% 45%;background:var(--tip,#c56a55);transform:rotate(28deg);box-shadow:0 1px 2px rgba(0,0,0,.18)}
+  #brushStatus{min-width:0;font-size:9px;line-height:1.35;color:#6c5a61;letter-spacing:.01em}
+  #brushStatus b{display:block;font-size:10px;color:#4f3c44;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #sizeControl{flex:0 0 82px;display:flex;flex-direction:column;gap:2px}
+  #sizeControl label{font-size:8.5px;color:#6c5a61;letter-spacing:.08em}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:18px;background:transparent;margin:0}
+  input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:99px;background:rgba(60,40,45,.2)}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-5.5px;border-radius:50%;background:#4b3a32;border:2px solid #f4eee6;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+  input[type=range]::-moz-range-track{height:3px;border-radius:99px;background:rgba(60,40,45,.2)}
+  input[type=range]::-moz-range-thumb{width:14px;height:14px;border:2px solid #f4eee6;border-radius:50%;background:#4b3a32}
+  #clear{border:0;background:transparent;color:#6c5a61;font-size:10px;padding:4px 0;flex:0 0 auto;letter-spacing:.04em}
+  #clear:active{color:#a04e3d}
+  #label{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);font-size:7px;letter-spacing:.24em;color:rgba(70,45,45,.55);white-space:nowrap;pointer-events:none}
+  #toast{position:fixed;left:50%;top:calc(46px + env(safe-area-inset-top));transform:translate(-50%,-8px);z-index:40;background:rgba(45,32,28,.92);color:#fff;padding:8px 13px;border-radius:999px;font-size:12px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:calc(100vw - 40px);text-align:center}
   #toast.show{opacity:1;transform:translate(-50%,0)}
-  @media (min-width:720px) and (orientation:landscape){
-    #main{flex-direction:row}
-    #main{padding:0 12px 12px 0}
-    #tools{position:absolute;left:12px;top:62px;bottom:12px;width:286px;margin:0;display:flex;flex-direction:column;justify-content:flex-start;padding:14px}
-    #stage{margin-left:310px}
-    .palette{grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px}
-    .controls{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:auto}
-    .mode-group{grid-column:1/-1;flex:unset}
-    .size-row{grid-column:1;grid-row:2}
-    .size-dot{grid-column:2;grid-row:2;align-self:center}
-    .water-row{grid-column:1/-1;grid-row:3}
-    .clear-btn{grid-column:1/-1;grid-row:4;justify-self:end;margin-left:0}
+  @media (max-height:700px){
+    #topbar{height:36px}
+    #case{margin:0 6px 6px;padding:5px}
+    #paperTape{border-width:8px}
+    #paletteBottom{flex-basis:50px;margin-top:5px}
+    #waterWell{width:46px;height:46px;flex-basis:46px}
+    #mixSwatch{width:42px;height:42px}
   }
   @media (max-width:360px){
-    .palette{gap:5px}
-    .mode-btn{padding:0 8px}
-    .brand small{display:none}
+    #paletteTop{grid-template-columns:1.6fr 1fr;gap:5px}
+    #pans{gap:3px}
+    #paletteBottom{gap:5px}
+    #sizeControl{flex-basis:64px}
   }
 </style>
 </head>
 <body>
 <div id="app">
   <header id="topbar">
-    <div class="brand"><span class="dot"></span>口袋水彩 <small>PURA X</small></div>
+    <div class="brand"><span class="dot"></span>口袋水彩 <small>POCKET</small></div>
     <div class="top-actions">
       <button class="icon-btn" id="undo" aria-label="撤销">↶</button>
       <button class="save-btn" id="save">保存</button>
     </div>
   </header>
 
-  <div id="main">
-    <div id="stage">
-      <canvas id="paper"></canvas>
-      <canvas id="paint"></canvas>
-      <div id="hint">选一个颜色，用手指或手写笔落下第一笔</div>
+  <div id="case">
+    <div id="paperShell">
+      <div id="paperTape">
+        <canvas id="paper"></canvas>
+        <canvas id="paint"></canvas>
+        <div id="brushCursor"></div>
+        <div id="hint">先点水盂蘸水，再点颜料，落笔试试</div>
+      </div>
     </div>
 
-    <section id="tools" aria-label="画具">
-      <div class="palette" id="palette"></div>
-      <div class="controls">
-        <div class="mode-group">
-          <button class="mode-btn active" id="brushMode" data-mode="brush">画笔</button>
-          <button class="mode-btn" id="eraserMode" data-mode="eraser">橡皮</button>
+    <div id="paletteShell">
+      <div id="tray">
+        <div id="paletteTop">
+          <div id="pans" aria-label="颜料格"></div>
+          <div id="mixArea">
+            <div id="mixSwatch"></div>
+            <div id="mixLabel">调色区</div>
+            <div class="load-bars">
+              <div class="load-row"><span>水</span><div class="load-track"><div class="load-fill" id="waterFillBar"></div></div></div>
+              <div class="load-row"><span>色</span><div class="load-track"><div class="load-fill" id="pigmentFillBar"></div></div></div>
+            </div>
+          </div>
         </div>
-        <div class="slider-wrap size-row">
-          <label for="size">笔尖</label>
-          <input id="size" type="range" min="4" max="72" value="24">
+        <div id="paletteBottom">
+          <div id="waterWell" title="点住蘸水 / 洗笔"><div id="waterFill"></div><span class="well-label">水</span></div>
+          <div id="brushRest">
+            <div id="brushIcon"><i class="handle"></i><i class="ferrule"></i><i class="tip"></i></div>
+            <div id="brushStatus"><b id="brushColorName">未蘸颜料</b><span id="brushMeta">点水盂，再点颜料</span></div>
+          </div>
+          <div id="sizeControl"><label for="size">笔尖</label><input id="size" type="range" min="4" max="64" value="26"></div>
+          <button id="clear">清空</button>
         </div>
-        <div class="size-dot" aria-hidden="true"><i id="sizeDot" style="width:16px;height:16px"></i></div>
-        <div class="slider-wrap water-row">
-          <label for="water">水分</label>
-          <input id="water" type="range" min="0" max="100" value="62">
-        </div>
-        <button class="clear-btn" id="clear">清空</button>
+        <div id="label">POCKET WATERCOLOR</div>
       </div>
-    </section>
+    </div>
   </div>
 </div>
 <div id="toast" role="status"></div>
@@ -129,39 +161,39 @@
 
   const paper = document.getElementById('paper');
   const paint = document.getElementById('paint');
-  const stage = document.getElementById('stage');
+  const paperTape = document.getElementById('paperTape');
   const hint = document.getElementById('hint');
-  const paletteEl = document.getElementById('palette');
+  const paletteEl = document.getElementById('pans');
   const sizeInput = document.getElementById('size');
-  const waterInput = document.getElementById('water');
-  const sizeDot = document.getElementById('sizeDot');
   const undoBtn = document.getElementById('undo');
   const saveBtn = document.getElementById('save');
   const clearBtn = document.getElementById('clear');
   const toastEl = document.getElementById('toast');
+  const waterWell = document.getElementById('waterWell');
+  const waterFill = document.getElementById('waterFill');
+  const waterFillBar = document.getElementById('waterFillBar');
+  const pigmentFillBar = document.getElementById('pigmentFillBar');
+  const mixSwatch = document.getElementById('mixSwatch');
+  const brushColorName = document.getElementById('brushColorName');
+  const brushMeta = document.getElementById('brushMeta');
+  const brushTip = document.querySelector('#brushIcon .tip');
+  const brushCursor = document.getElementById('brushCursor');
 
   const paperCtx = paper.getContext('2d', { alpha: false });
   const paintCtx = paint.getContext('2d', { alpha: true, desynchronized: true });
 
   const COLORS = [
-    { name: '柠檬黄', hex: '#efcf63' },
-    { name: '土黄', hex: '#d8a33f' },
-    { name: '朱砂', hex: '#d05a4a' },
-    { name: '胭脂', hex: '#bd5273' },
-    { name: '紫罗兰', hex: '#8064a8' },
-    { name: '群青', hex: '#4868a6' },
-    { name: '天蓝', hex: '#79b3d6' },
-    { name: '湖绿', hex: '#5b9b8e' },
-    { name: '树绿', hex: '#6f8d4b' },
-    { name: '赭石', hex: '#a66f4a' },
-    { name: '熟褐', hex: '#76553f' },
-    { name: '墨黑', hex: '#3b3733' }
+    { name: '柠檬黄', hex: '#efcf5e' }, { name: '金黄', hex: '#dda63c' }, { name: '橙', hex: '#df893c' }, { name: '朱红', hex: '#d15a45' }, { name: '玫瑰', hex: '#c6526f' }, { name: '洋红', hex: '#b64d89' },
+    { name: '紫罗兰', hex: '#8a63ad' }, { name: '靛青', hex: '#5866a8' }, { name: '群青', hex: '#3f7fb5' }, { name: '天蓝', hex: '#79b6d8' }, { name: '青绿', hex: '#4f9d9a' }, { name: '翡翠', hex: '#4f8f68' },
+    { name: '草绿', hex: '#7a9a4a' }, { name: '橄榄', hex: '#a3a34a' }, { name: '赭黄', hex: '#b9823f' }, { name: '赭石', hex: '#a35f3e' }, { name: '熟褐', hex: '#7c533b' }, { name: '深褐', hex: '#5e4636' },
+    { name: '暖灰', hex: '#8a8178' }, { name: '墨黑', hex: '#3a3632' }, { name: '纸白', hex: '#f1eadc' }, { name: '浅粉', hex: '#e8c6c7' }, { name: '浅蓝', hex: '#c4d8e7' }, { name: '浅绿', hex: '#c7d8c1' }
   ];
 
-  let currentColor = COLORS[2];
+  let currentColor = COLORS[3];
   let mode = 'brush';
-  let brushSize = 24;
-  let water = 0.62;
+  let brushSize = 26;
+  let waterLevel = 0.62;
+  let pigmentLoad = 0;
   let drawing = false;
   let last = null;
   let activePointer = null;
@@ -174,6 +206,8 @@
   let grainTile = null;
   let paintGrainPattern = null;
   let strokeBox = null;
+  let waterHoldTimer = null;
+  let waterHoldActive = false;
 
   function hexToRgb(hex) {
     const n = parseInt(hex.slice(1), 16);
@@ -198,34 +232,39 @@
     paletteEl.innerHTML = '';
     COLORS.forEach((c, i) => {
       const b = document.createElement('button');
-      b.className = 'swatch' + (i === 2 ? ' active' : '');
+      b.className = 'pan' + (c === currentColor ? ' active' : '');
       b.style.setProperty('--c', c.hex);
       b.title = c.name;
       b.setAttribute('aria-label', c.name);
-      b.innerHTML = '<span class="tick">✓</span>';
       b.addEventListener('click', () => {
         currentColor = c;
-        if (mode === 'eraser') setMode('brush');
-        document.querySelectorAll('.swatch').forEach(x => x.classList.remove('active'));
+        pigmentLoad = 1;
+        if (waterLevel < 0.08) showToast('再点一下水盂蘸点水');
+        else showToast(c.name + ' · 已蘸色');
+        document.querySelectorAll('.pan').forEach(x => x.classList.remove('active'));
         b.classList.add('active');
         hint.classList.add('hide');
+        updateLoadUI();
       });
       paletteEl.appendChild(b);
     });
   }
 
-  function setMode(next) {
-    mode = next;
-    document.getElementById('brushMode').classList.toggle('active', mode === 'brush');
-    document.getElementById('eraserMode').classList.toggle('active', mode === 'eraser');
-    paint.style.cursor = mode === 'eraser' ? 'cell' : 'crosshair';
-  }
-
-  function updateSizeDot() {
-    const d = Math.max(6, Math.min(24, brushSize * 0.46));
-    sizeDot.style.width = d + 'px';
-    sizeDot.style.height = d + 'px';
-    sizeDot.style.background = mode === 'eraser' ? '#b9ae9f' : currentColor.hex;
+  function updateLoadUI() {
+    waterFill.style.height = Math.round(waterLevel * 100) + '%';
+    waterFillBar.style.width = Math.round(waterLevel * 100) + '%';
+    pigmentFillBar.style.width = Math.round(pigmentLoad * 100) + '%';
+    mixSwatch.style.background = pigmentLoad < 0.02
+      ? 'linear-gradient(145deg,#eee4e2,#d9ccd0)'
+      : currentColor.hex;
+    mixSwatch.style.opacity = String(0.35 + pigmentLoad * 0.65);
+    brushTip.style.background = pigmentLoad < 0.02 ? '#b9aeb0' : currentColor.hex;
+    brushColorName.textContent = pigmentLoad < 0.02 ? '未蘸颜料' : currentColor.name;
+    const w = Math.round(waterLevel * 100), p = Math.round(pigmentLoad * 100);
+    brushMeta.textContent = '水 ' + w + '% · 色 ' + p + '%';
+    brushCursor.style.width = brushSize + 'px';
+    brushCursor.style.height = brushSize + 'px';
+    brushCursor.style.borderColor = pigmentLoad < 0.02 ? 'rgba(70,45,35,.3)' : currentColor.hex;
   }
 
   function makeGrainPattern() {
@@ -258,7 +297,7 @@
     if (w <= 0 || h <= 0) return;
     paintCtx.save();
     paintCtx.globalCompositeOperation = 'destination-out';
-    paintCtx.globalAlpha = 0.12;
+    paintCtx.globalAlpha = 0.035 + (1 - waterLevel) * 0.12;
     paintCtx.fillStyle = paintGrainPattern;
     paintCtx.fillRect(x, y, w, h);
     paintCtx.restore();
@@ -269,35 +308,33 @@
     paper.height = Math.max(1, Math.round(cssH * scale));
     const w = paper.width, h = paper.height;
     paperCtx.setTransform(1, 0, 0, 1, 0, 0);
-    paperCtx.fillStyle = '#fbf7ee';
+    paperCtx.fillStyle = '#f7e6e4';
     paperCtx.fillRect(0, 0, w, h);
 
-    // very soft uneven wash, so the paper does not look like flat digital white
     const grad = paperCtx.createLinearGradient(0, 0, w, h);
-    grad.addColorStop(0, 'rgba(255,253,247,.55)');
-    grad.addColorStop(0.5, 'rgba(250,245,235,.15)');
-    grad.addColorStop(1, 'rgba(239,231,216,.35)');
+    grad.addColorStop(0, 'rgba(255,250,246,.7)');
+    grad.addColorStop(0.55, 'rgba(249,235,233,.25)');
+    grad.addColorStop(1, 'rgba(239,220,218,.35)');
     paperCtx.fillStyle = grad;
     paperCtx.fillRect(0, 0, w, h);
 
     if (!grainPattern) grainPattern = makeGrainPattern();
     paperCtx.save();
-    paperCtx.globalAlpha = 0.55;
+    paperCtx.globalAlpha = 0.42;
     paperCtx.fillStyle = grainPattern;
     paperCtx.fillRect(0, 0, w, h);
     paperCtx.restore();
 
-    // deckled / soft edge
-    const edge = Math.max(8, Math.round(14 * scale));
+    const edge = Math.max(8, Math.round(12 * scale));
     paperCtx.save();
-    paperCtx.strokeStyle = 'rgba(120,100,78,.10)';
-    paperCtx.lineWidth = Math.max(1, 1.2 * scale);
+    paperCtx.strokeStyle = 'rgba(120,80,70,.10)';
+    paperCtx.lineWidth = Math.max(1, 1.1 * scale);
     paperCtx.strokeRect(edge, edge, w - edge * 2, h - edge * 2);
     paperCtx.restore();
   }
 
   function resize() {
-    const rect = stage.getBoundingClientRect();
+    const rect = paperTape.getBoundingClientRect();
     if (rect.width < 2 || rect.height < 2) return;
     const old = document.createElement('canvas');
     old.width = paint.width || 1;
@@ -328,14 +365,13 @@
 
   function pushHistory() {
     try {
-      const snap = paintCtx.getImageData(0, 0, paint.width, paint.height);
-      history.push(snap);
+      history.push(paintCtx.getImageData(0, 0, paint.width, paint.height));
       if (history.length > MAX_HISTORY) history.shift();
-    } catch (e) { /* very large canvas: skip history rather than break drawing */ }
+    } catch (e) { /* skip history if the canvas is too large */ }
   }
 
   function blob(x, y, r, rgb, alpha, seed, edge) {
-    if (r <= 0.2) return;
+    if (r <= 0.2 || alpha <= 0.002) return;
     const points = 15;
     paintCtx.beginPath();
     for (let i = 0; i <= points; i++) {
@@ -356,9 +392,7 @@
     g.addColorStop(1, rgba(rgb, 0));
     paintCtx.fillStyle = g;
     paintCtx.fill();
-
     if (edge) {
-      // a barely-there wet edge; too much would read as fur, not watercolor
       paintCtx.strokeStyle = rgba(rgb, alpha * 0.38);
       paintCtx.lineWidth = Math.max(0.45, r * 0.022);
       paintCtx.stroke();
@@ -373,18 +407,15 @@
       paintCtx.globalCompositeOperation = 'source-over';
       return;
     }
-    const rgb = currentRgb();
-    const wet = 0.28 + water * 0.72;
-    const alpha = 0.070 + wet * 0.095;
+    const wet = waterLevel;
+    const load = pigmentLoad;
+    if (load < 0.015) return;
+    const alpha = (0.020 + load * 0.145) * (0.55 + wet * 0.55);
     paintCtx.globalCompositeOperation = 'multiply';
-
-    // main pigment body
-    blob(x, y, base * (0.74 + wet * 0.24), rgb, alpha, seed, true);
-    // slightly offset pigment for a granulated, uneven watercolor edge
+    blob(x, y, base * (0.55 + wet * 0.65), currentRgb(), alpha, seed, true);
     blob(x + base * (hash(seed + 4) - 0.5) * 0.32, y + base * (hash(seed + 9) - 0.5) * 0.32,
-      base * (0.55 + wet * 0.30), rgb, alpha * 0.72, seed + 21, false);
-    // a faint water halo
-    blob(x, y, base * (1.04 + wet * 0.30), rgb, alpha * 0.07, seed + 37, false);
+      base * (0.42 + wet * 0.46), currentRgb(), alpha * 0.72, seed + 21, false);
+    blob(x, y, base * (0.92 + wet * 0.62), currentRgb(), alpha * (0.04 + wet * 0.09), seed + 37, false);
     paintCtx.globalCompositeOperation = 'source-over';
   }
 
@@ -403,6 +434,13 @@
     }
   }
 
+  function consume(dist) {
+    const amount = dist * 0.00055;
+    waterLevel = Math.max(0, waterLevel - amount * 0.25);
+    pigmentLoad = Math.max(0, pigmentLoad - amount * 0.80);
+    updateLoadUI();
+  }
+
   function segment(from, to, seed) {
     const dx = to.x - from.x, dy = to.y - from.y;
     const dist = Math.hypot(dx, dy);
@@ -417,11 +455,16 @@
       drawDab(x + (hash(seed + i * 1.7) - 0.5) * jitter,
         y + (hash(seed + i * 2.3) - 0.5) * jitter, p, seed + i * 5.1);
     }
+    consume(dist);
   }
 
   function onDown(e) {
     if (e.button !== undefined && e.button !== 0) return;
     if (activePointer !== null) return;
+    if (mode === 'brush' && pigmentLoad < 0.015) {
+      showToast('先点颜料格蘸色，再落笔');
+      return;
+    }
     activePointer = e.pointerId;
     paint.setPointerCapture(e.pointerId);
     drawing = true;
@@ -433,12 +476,6 @@
     expandBox(pt);
     last = pt;
     const seed = Math.random() * 1000;
-    // a small initial bloom makes the first touch feel like wet paper
-    if (mode === 'brush') {
-      paintCtx.globalCompositeOperation = 'multiply';
-      blob(pt.x, pt.y, brushSize * 0.78, currentRgb(), 0.05 + water * 0.05, seed, false);
-      paintCtx.globalCompositeOperation = 'source-over';
-    }
     drawDab(pt.x, pt.y, pt.p, seed);
     e.preventDefault();
   }
@@ -527,28 +564,62 @@
     }, 'image/png');
   }
 
+  function dipWater(amount) {
+    waterLevel = Math.min(1, waterLevel + amount);
+    pigmentLoad = Math.max(0, pigmentLoad * 0.94);
+    updateLoadUI();
+  }
+
+  function startWaterHold(e) {
+    e.preventDefault();
+    if (waterHoldActive) return;
+    waterHoldActive = true;
+    waterWell.setPointerCapture(e.pointerId);
+    dipWater(0.42);
+    waterHoldTimer = setInterval(() => dipWater(0.075), 95);
+    showToast('蘸水中…');
+  }
+
+  function endWaterHold(e) {
+    if (!waterHoldActive) return;
+    waterHoldActive = false;
+    clearInterval(waterHoldTimer);
+    waterHoldTimer = null;
+    try { waterWell.releasePointerCapture(e.pointerId); } catch (err) {}
+    showToast('水已蘸好，去点颜料');
+    e.preventDefault();
+  }
+
   buildPalette();
-  updateSizeDot();
-  setMode('brush');
+  updateLoadUI();
 
   sizeInput.addEventListener('input', () => {
     brushSize = Number(sizeInput.value);
-    updateSizeDot();
-  });
-  waterInput.addEventListener('input', () => {
-    water = Number(waterInput.value) / 100;
+    updateLoadUI();
   });
   undoBtn.addEventListener('click', undo);
   saveBtn.addEventListener('click', save);
   clearBtn.addEventListener('click', clearAll);
-  document.getElementById('brushMode').addEventListener('click', () => setMode('brush'));
-  document.getElementById('eraserMode').addEventListener('click', () => setMode('eraser'));
+
+  waterWell.addEventListener('pointerdown', startWaterHold);
+  waterWell.addEventListener('pointerup', endWaterHold);
+  waterWell.addEventListener('pointercancel', endWaterHold);
+  waterWell.addEventListener('pointerleave', (e) => { if (waterHoldActive) endWaterHold(e); });
 
   paint.addEventListener('pointerdown', onDown);
   paint.addEventListener('pointermove', onMove);
   paint.addEventListener('pointerup', onUp);
   paint.addEventListener('pointercancel', onUp);
-  paint.addEventListener('pointerleave', (e) => { if (drawing && e.pointerId === activePointer) onUp(e); });
+  paint.addEventListener('pointerleave', (e) => {
+    brushCursor.style.display = 'none';
+    if (drawing && e.pointerId === activePointer) onUp(e);
+  });
+  paint.addEventListener('pointerenter', () => { brushCursor.style.display = 'block'; });
+  paint.addEventListener('pointermove', (e) => {
+    const pt = pointFromEvent(e);
+    brushCursor.style.left = pt.x + 'px';
+    brushCursor.style.top = pt.y + 'px';
+  });
   paint.addEventListener('contextmenu', e => e.preventDefault());
 
   let resizeTimer = 0;
@@ -556,7 +627,7 @@
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(resize, 120);
   });
-  ro.observe(stage);
+  ro.observe(paperTape);
   window.addEventListener('orientationchange', () => setTimeout(resize, 260));
   resize();
 
